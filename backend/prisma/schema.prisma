@@ -1,0 +1,160 @@
+// =============================================
+// Esquema Prisma - IRCA LMS
+// Base de datos: SQLite (desarrollo local) → cambiar a postgresql en producción
+// =============================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Nota: SQLite no soporta enums → rol se guarda como String ("ADMIN","DOCENTE","ESTUDIANTE")
+
+// --- Tabla: Usuarios ---
+model Usuario {
+  id        String   @id @default(cuid())
+  nombre    String
+  apellido  String
+  email     String   @unique
+  password  String
+  rol       String   @default("ESTUDIANTE")
+  avatar    String?  // URL de foto de perfil
+  activo    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relaciones
+  cursosDocente Curso[]       @relation("DocenteCurso")
+  inscripciones Inscripcion[]
+  entregas      EntregaTarea[]
+  mensajesChat  MensajeChat[]
+
+  @@map("usuarios")
+}
+
+// --- Tabla: Cursos ---
+model Curso {
+  id          String   @id @default(cuid())
+  nombre      String
+  descripcion String?
+  imagen      String?  // URL de imagen de portada
+  activo      Boolean  @default(true)
+  docenteId   String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relaciones
+  docente       Usuario       @relation("DocenteCurso", fields: [docenteId], references: [id])
+  clases        Clase[]
+  tareas        Tarea[]
+  inscripciones Inscripcion[]
+
+  @@map("cursos")
+}
+
+// --- Tabla: Clases (dentro de un curso) ---
+model Clase {
+  id             String    @id @default(cuid())
+  titulo         String
+  descripcion    String?
+  cursoId        String
+  // Enlace para la clase EN VIVO (Jitsi / Zoom)
+  enlaceVivo     String?
+  // Enlace para la GRABACIÓN de la clase (YouTube, Drive, etc.)
+  enlaceGrabado  String?
+  fechaInicio    DateTime? // Fecha y hora programada
+  duracion       Int?      // Duración estimada en minutos
+  activo         Boolean   @default(true)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  // Relaciones
+  curso Curso @relation(fields: [cursoId], references: [id], onDelete: Cascade)
+
+  @@map("clases")
+}
+
+// --- Tabla: Tareas ---
+model Tarea {
+  id            String   @id @default(cuid())
+  titulo        String
+  descripcion   String
+  fechaLimite   DateTime
+  cursoId       String
+  puntajeMaximo Float    @default(10.0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  // Relaciones
+  curso    Curso          @relation(fields: [cursoId], references: [id], onDelete: Cascade)
+  entregas EntregaTarea[]
+
+  @@map("tareas")
+}
+
+// --- Tabla: Entregas de Tareas ---
+model EntregaTarea {
+  id              String    @id @default(cuid())
+  estudianteId    String
+  tareaId         String
+  // URL del archivo almacenado en Supabase Storage
+  urlArchivo      String
+  // Nombre original del archivo subido
+  nombreArchivo   String
+  // Tipo MIME del archivo (application/pdf, image/jpeg, etc.)
+  tipoArchivo     String
+  // Tamaño en bytes (máximo permitido: 10 MB = 10,485,760 bytes)
+  tamanioArchivo  Int
+  // Nota asignada por el docente (null = aún sin calificar)
+  nota            Float?
+  // Comentario o retroalimentación del docente
+  feedback        String?
+  entregadoEn     DateTime  @default(now())
+  calificadoEn    DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  // Relaciones
+  estudiante Usuario @relation(fields: [estudianteId], references: [id])
+  tarea      Tarea   @relation(fields: [tareaId], references: [id], onDelete: Cascade)
+
+  // Un estudiante solo puede entregar UNA VEZ por tarea
+  @@unique([estudianteId, tareaId])
+  @@map("entregas_tareas")
+}
+
+// --- Tabla: Inscripciones (relación Estudiante-Curso) ---
+model Inscripcion {
+  id           String   @id @default(cuid())
+  estudianteId String
+  cursoId      String
+  activo       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+
+  // Relaciones
+  estudiante Usuario @relation(fields: [estudianteId], references: [id])
+  curso      Curso   @relation(fields: [cursoId], references: [id], onDelete: Cascade)
+
+  // Un estudiante no puede estar inscrito dos veces en el mismo curso
+  @@unique([estudianteId, cursoId])
+  @@map("inscripciones")
+}
+
+// --- Tabla: Mensajes de Chat en Clases en Vivo ---
+model MensajeChat {
+  id        String   @id @default(cuid())
+  usuarioId String
+  // ID de la sala de clase en vivo (roomId de Jitsi)
+  salaId    String
+  mensaje   String
+  createdAt DateTime @default(now())
+
+  // Relaciones
+  usuario Usuario @relation(fields: [usuarioId], references: [id])
+
+  @@map("mensajes_chat")
+}
