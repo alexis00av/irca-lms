@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SJK Crespo HVAC | Heating, cooling and plumbing in Maryland and Virginia</title>
+<meta name="description" content="Family-owned HVAC, plumbing and refrigeration company in Germantown, MD. Call 240-388-0051.">
+<style>
+@font-face{font-family:Archivo;src:url(assets/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(assets/fonts/dmsans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+:root{--night:#060605;--ink:#15232b;--heat:#f5851f;--cold:#55c4ea;--deep:#056a80;--frost:#eaf6fb;--line:#d5e1e6;--t:var(--cold)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font:400 17px/1.6 "DM Sans",system-ui,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(2.5rem,6.4vw,4.6rem);font-weight:800;font-stretch:72%}
+h2{font-size:clamp(2rem,4.2vw,3rem);font-weight:800;font-stretch:80%;margin-bottom:14px}
+h3{font-size:1.3rem;font-weight:700;font-stretch:90%}
+a{color:var(--deep)}
+img{max-width:100%;display:block}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--heat);outline-offset:3px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+section{padding:88px 0}
+.lead{max-width:62ch;margin-bottom:36px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;border:2px solid transparent;font-weight:700;text-decoration:none;background:var(--heat);color:var(--night)}
+.btn.ghost{background:none;border-color:#ffffff55;color:#fff}
+.btn:hover{filter:brightness(1.1)}
+
+header{position:sticky;top:0;z-index:10;background:var(--night);color:#fff}
+header::after{content:"";display:block;height:3px;background:linear-gradient(90deg,var(--heat) 34%,var(--cold) 34%)}
+.bar{display:flex;align-items:center;gap:20px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:800 1.15rem Archivo,sans-serif;font-stretch:75%;white-space:nowrap}
+.brand img{width:46px;height:46px;object-fit:contain}
+nav{display:flex;gap:22px;margin-left:auto}
+nav a{color:#dce8ee;text-decoration:none;font-size:.95rem;padding:6px 0;border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current]{border-color:var(--cold);color:#fff}
+.lang{background:none;border:1px solid #ffffff44;border-radius:999px;color:#fff;min-width:44px;height:38px;padding:0 14px}
+header .btn{min-height:40px;padding:0 18px}
+
+.hero{background:var(--night);color:#fff;padding:56px 0 72px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero p{max-width:50ch;color:#c5d4db;margin:20px 0 30px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.thermo{text-align:center;transition:--t .4s}
+.thermo h2{font-size:1.5rem;margin-bottom:6px}
+.thermo>p{margin:0 auto 8px;font-size:.95rem}
+.dial{position:relative;width:min(340px,100%);aspect-ratio:1;margin:auto;touch-action:none;cursor:grab;user-select:none;border-radius:50%}
+.dial svg{width:100%;height:100%;overflow:visible}
+.tick{stroke:#ffffff26;stroke-width:3;stroke-linecap:round;transition:stroke .25s}
+.readout{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.readout b{font:800 5.4rem/1 Archivo,sans-serif;font-stretch:70%;color:var(--t);font-variant-numeric:tabular-nums}
+.readout span{color:#c5d4db}
+.presets{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:4px 0 16px}
+.presets button{background:none;color:#fff;border:1px solid #ffffff3d;border-radius:999px;padding:7px 16px}
+.presets button[aria-pressed=true]{background:var(--t);border-color:var(--t);color:var(--night);font-weight:700}
+.advice{border-top:3px solid var(--t);padding-top:14px;min-height:132px}
+.advice p{color:#dce8ee;margin:4px 0 8px}
+.advice a{color:var(--t);font-weight:700}
+
+.facts{background:var(--frost);padding:20px 0}
+.facts ul{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px;list-style:none;font-weight:700}
+
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filters button{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:8px 18px}
+.filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.services{border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{display:grid;grid-template-columns:52px 1fr 24px;gap:18px;align-items:center;padding:22px 4px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary svg{width:46px;height:46px;fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+summary svg .a{stroke:var(--heat)}summary svg .b{stroke:#0793b8}
+summary::after{content:"+";font:400 2rem/1 Archivo;color:var(--deep);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+summary:hover h3{color:var(--deep)}
+.body{padding:0 4px 26px 74px;max-width:760px}
+.body button{margin-top:12px;background:none;border:0;color:var(--deep);font-weight:700;text-decoration:underline;padding:4px 0}
+.none{display:none!important}
+
+.work{background:var(--night);color:#fff}
+.work .lead{color:#c5d4db}
+.cases{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:start}
+.tabs{display:flex;flex-direction:column}
+.tabs button{text-align:left;background:none;border:0;border-left:4px solid #ffffff22;color:#c5d4db;padding:16px 18px}
+.tabs button small{display:block;color:var(--cold)}
+.tabs button[aria-selected=true]{border-color:var(--heat);color:#fff;background:#ffffff0f}
+.panel{background:#fff;color:var(--ink);border-radius:18px;padding:32px;display:grid;gap:22px}
+.panel.photo{grid-template-columns:1fr 1fr;align-items:start}
+.panel img{width:100%;height:auto;border-radius:10px;border-bottom:4px solid var(--heat)}
+.panel dt{font-weight:700;color:var(--deep);margin-top:16px}
+.panel:not(.photo) img{display:none}
+
+blockquote{font:500 clamp(1.5rem,3.2vw,2.3rem)/1.35 Georgia,serif;color:#04505f;max-width:30ch}
+.quote{background:var(--frost)}
+.quote footer{margin-top:18px}
+
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:18px 0 34px}
+.chips li{border:1.5px solid var(--line);border-radius:10px;padding:8px 16px;font-weight:700}
+.lic{width:100%;border-collapse:collapse;margin-top:8px}
+.lic td{border-top:1px solid var(--line);padding:11px 0}
+.lic td:last-child{text-align:right;white-space:nowrap}
+.copy{background:none;border:0;font-weight:700;color:var(--deep);padding:4px 0 4px 10px}
+
+.contact{background:var(--night);color:#fff}
+.contact .big{display:block;font:800 clamp(2.6rem,6vw,4rem)/1.1 Archivo;font-stretch:75%;color:var(--cold);text-decoration:none;margin:8px 0}
+.contact a{color:var(--cold)}
+.contact .btn{color:var(--night)}
+form{background:#fff;color:var(--ink);border-radius:18px;padding:28px;display:grid;gap:14px}
+label{display:grid;gap:4px;font-weight:700;font-size:.95rem}
+input,select,textarea{width:100%;font-weight:400;border:1.5px solid #b9cbd3;border-radius:10px;padding:11px 12px;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form .actions .btn.alt{background:#fff;border-color:var(--ink);color:var(--ink)}
+.note{font-size:.9rem;color:#4b626d;min-height:1.6em}
+.qr{width:132px;background:#fff;padding:8px;border-radius:10px;margin-top:28px}
+.foot{background:var(--night);color:#8fa3ad;font-size:.9rem;padding:22px 0;border-top:1px solid #ffffff1f}
+
+.dock{display:none}
+@media(max-width:920px){
+  nav{display:none}
+  .lang{margin-left:auto}
+  header .btn{display:none}
+  .hero .wrap,.cases,.cols{grid-template-columns:1fr}
+  section{padding:60px 0}
+  .dock{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;inset:auto 0 0;z-index:11;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--night);border-top:1px solid #ffffff26}
+  body{padding-bottom:72px}
+}
+@media(max-width:620px){.panel.photo,.two{grid-template-columns:1fr}.panel{padding:20px}.body{padding-left:4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><img src="assets/logo.webp" alt="">SJK CRESPO HVAC</a>
+    <nav>
+      <a href="#services" data-es="Servicios">Services</a>
+      <a href="#projects" data-es="Proyectos">Projects</a>
+      <a href="#about" data-es="Nosotros">About</a>
+      <a href="#contact" data-es="Contacto">Contact</a>
+    </nav>
+    <button class="lang" id="lang" type="button">Español</button>
+    <a class="btn" href="tel:+12403880051">240-388-0051</a>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1 data-es="Calefacción, aire acondicionado y plomería, explicados con claridad">Heating, cooling and plumbing, explained clearly</h1>
+      <p data-es="Somos una empresa familiar de Germantown, Maryland. Le ayudamos a decidir entre reparar o reemplazar, le explicamos los costos y dejamos limpio el lugar de trabajo.">We're a family business in Germantown, Maryland. We help you weigh repair against replacement, explain the costs and leave the job site clean.</p>
+      <div class="actions">
+        <a class="btn" href="#contact" data-es="Pedir un estimado">Request an estimate</a>
+        <a class="btn ghost" href="tel:+12403880051" data-es="Llamar al 240-388-0051">Call 240-388-0051</a>
+      </div>
+    </div>
+    <div class="thermo" id="thermo">
+      <h2 data-es="¿Cómo se siente adentro?">How does it feel inside?</h2>
+      <p data-es="Gire el termostato o elija una opción.">Turn the thermostat or pick an option.</p>
+      <div class="dial" id="dial" role="slider" tabindex="0" aria-label="Indoor temperature in °F" aria-valuemin="50" aria-valuemax="90" aria-valuenow="60">
+        <svg viewBox="0 0 300 300" aria-hidden="true"><g id="ticks"></g><circle id="knob" r="11" fill="#fff"/></svg>
+        <div class="readout"><b id="temp">60°</b><span id="mood"></span></div>
+      </div>
+      <div class="presets" id="presets">
+        <button type="button" data-t="60" data-es="Hace frío">Too cold</button>
+        <button type="button" data-t="72" data-es="Está bien">Comfortable</button>
+        <button type="button" data-t="84" data-es="Hace calor">Too hot</button>
+      </div>
+      <div class="advice" aria-live="polite">
+        <h3 id="aTitle"></h3>
+        <p id="aText"></p>
+        <a href="#contact" id="aLink"></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="facts">
+  <ul class="wrap">
+    <li data-es="Empresa familiar desde 2023">Family-owned since 2023</li>
+    <li data-es="Más de 20 años de experiencia del dueño">Owner with 20+ years of experience</li>
+    <li data-es="Con licencia, seguro y fianza en MD y VA">Licensed, insured and bonded in MD and VA</li>
+    <li><a href="https://www.bbb.org/us/md/germantown/profile/heating-and-air-conditioning/sjk-crespo-hvac-llc-0241-236075258" target="_blank" rel="noopener" data-es="Acreditada por BBB, calificación A+">BBB Accredited, A+ rating</a></li>
+  </ul>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <h2 data-es="Servicios residenciales y comerciales">Residential and commercial services</h2>
+    <p class="lead" data-es="Trabajamos en casas, condominios, restaurantes, hoteles, escuelas, oficinas y bodegas. Toque un servicio para ver qué incluye.">We work in homes, condominiums, restaurants, hotels, schools, offices and warehouses. Tap a service to see what it covers.</p>
+    <div class="filters" id="filters">
+      <button type="button" data-f="all" aria-pressed="true" data-es="Todos">All</button>
+      <button type="button" data-f="home" aria-pressed="false" data-es="Para mi casa">For my home</button>
+      <button type="button" data-f="biz" aria-pressed="false" data-es="Para mi negocio">For my business</button>
+    </div>
+    <div class="services">
+      <details data-k="home biz" id="s-hvac">
+        <summary><svg viewBox="0 0 48 48"><rect x="4" y="9" width="40" height="30" rx="3"/><circle cx="19" cy="24" r="10"/><path class="b" d="M19 17v14M12 24h14"/><path d="M34 16h5M34 22h5"/><path class="a" d="M34 31h5"/></svg><h3 data-es="Calefacción y aire acondicionado">Heating and air conditioning</h3></summary>
+        <div class="body"><p data-es="Instalamos y reparamos furnaces, aire central, bombas de calor, mini-splits y unidades de techo. También convertimos sistemas de gas a bombas de calor e instalamos termostatos y controles por zona.">We install and repair furnaces, central AC, heat pumps, mini-splits and rooftop units. We also convert gas systems to heat pumps and install thermostats and zone controls.</p><button type="button" data-req="s-hvac" data-es="Pedir estimado de este servicio">Request this service</button></div>
+      </details>
+      <details data-k="home biz" id="s-duct">
+        <summary><svg viewBox="0 0 48 48"><rect x="5" y="8" width="38" height="15" rx="3"/><path d="M11 14h26M11 18h26"/><path class="b" d="M13 30v6a3 3 0 0 1-6 0M24 30v12M35 30v6a3 3 0 0 0 6 0"/></svg><h3 data-es="Ductos y calidad del aire">Ductwork and indoor air quality</h3></summary>
+        <div class="body"><p data-es="Fabricamos, sellamos y aislamos ductos de suministro y retorno. Mejoramos filtros, instalamos humidificadores para toda la casa y limpiamos ductos de secadora.">We build, seal and insulate supply and return ducts. Indoor air services include filter upgrades, whole-home humidifiers and dryer vent cleaning.</p><button type="button" data-req="s-duct" data-es="Pedir estimado de este servicio">Request this service</button></div>
+      </details>
+      <details data-k="home biz" id="s-water">
+        <summary><svg viewBox="0 0 48 48"><rect x="10" y="4" width="28" height="33" rx="3"/><path d="M10 27h28"/><path class="a" d="M24 9c6 6 6 13 0 13s-6-6-1-9c0 3 3 3 1-4z"/><path class="b" d="M18 37v7"/><path class="a" d="M30 37v7"/></svg><h3 data-es="Calentadores de agua y calderas">Water heaters and boilers</h3></summary>
+        <div class="body"><p data-es="Instalamos y damos servicio a calentadores de gas y eléctricos, sin tanque, calderas y combi-calderas. Reemplazamos bombas de circulación, tanques de expansión y controles de zona.">We install and service gas and electric water heaters, tankless units, boilers and combi-boilers. We replace circulator pumps, expansion tanks and zone controls.</p><button type="button" data-req="s-water" data-es="Pedir estimado de este servicio">Request this service</button></div>
+      </details>
+      <details data-k="home biz" id="s-plumb">
+        <summary><svg viewBox="0 0 48 48"><path d="M5 20h16v-5h8v5h5a8 8 0 0 1 8 8v2h-8v-1H21v3H5z"/><path d="M25 15V9"/><path class="a" d="M17 8h16"/><path class="b" d="M38 35s-5 5-5 8a5 5 0 0 0 10 0c0-3-5-8-5-8z"/></svg><h3 data-es="Plomería y gas">Plumbing and gas fitting</h3></summary>
+        <div class="body"><p data-es="Reparamos fugas y reemplazamos líneas de agua, válvulas de cierre, desagües, trampas, accesorios y bombas de sumidero. Instalamos, reubicamos y probamos tubería de gas para electrodomésticos, furnaces y calentadores.">We repair leaks and replace water lines, shutoff valves, drains, traps, fixtures and sump pumps. We install, relocate and test gas piping for appliances, furnaces and water heaters.</p><button type="button" data-req="s-plumb" data-es="Pedir estimado de este servicio">Request this service</button></div>
+      </details>
+      <details data-k="biz" id="s-fridge">
+        <summary><svg viewBox="0 0 48 48"><path d="M24 4v40M7 14l34 20M41 14L7 34"/><path class="b" d="M18 7l6 6 6-6M18 41l6-6 6 6M6 22l8-2-2-9M42 26l-8 2 2 9M12 37l2-9-8-2M36 11l-2 9 8 2"/></svg><h3 data-es="Refrigeración comercial">Commercial refrigeration</h3></summary>
+        <div class="body"><p data-es="Damos servicio a cuartos fríos, congeladores, mesas de preparación y vitrinas. Diagnosticamos fallas de enfriamiento, reparamos fugas y reemplazamos ventiladores, empaques de puerta y controles de descongelación.">We service walk-in coolers, freezers, prep tables and display cases. We diagnose cooling issues, repair leaks and replace fans, door gaskets and defrost controls.</p><button type="button" data-req="s-fridge" data-es="Pedir estimado de este servicio">Request this service</button></div>
+      </details>
+      <details data-k="home biz" id="s-maint">
+        <summary><svg viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="36" rx="3"/><path d="M18 8V4h12v4M27 21h7M27 33h7"/><path class="b" d="M14 21l3 3 5-6M14 33l3 3 5-6"/></svg><h3 data-es="Mantenimiento preventivo e inspecciones">Preventive maintenance and inspections</h3></summary>
+        <div class="body"><p data-es="Programamos servicio de temporada de HVAC, visitas periódicas de refrigeración e inspecciones de plomería. Nuestros técnicos revisan el funcionamiento, documentan lo que encuentran y recomiendan las reparaciones por escrito.">We schedule seasonal HVAC service, recurring refrigeration visits and plumbing inspections. Our technicians check operation, document findings and recommend repairs in writing.</p><button type="button" data-req="s-maint" data-es="Pedir estimado de este servicio">Request this service</button></div>
+      </details>
+      <details data-k="biz" id="s-decom">
+        <summary><svg viewBox="0 0 48 48"><path d="M4 18L24 6l20 12M8 17v27h32V17M14 44V23h20v21M14 29h20"/><path class="a" d="M19 35h10v9H19z"/></svg><h3 data-es="Desmantelamiento de oficinas y bodegas">Office and warehouse decommissioning</h3></summary>
+        <div class="body"><p data-es="Retiramos equipos, cableado de bajo voltaje, racks, rótulos y accesorios. También resanamos y pintamos paredes, cambiamos losetas de cielo, renovamos pisos y nos llevamos los escombros.">We remove equipment, low-voltage cabling, racks, signage and fixtures. We can also patch and paint walls, replace ceiling tiles, refinish floors and haul away debris.</p><button type="button" data-req="s-decom" data-es="Pedir estimado de este servicio">Request this service</button></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="projects">
+  <div class="wrap">
+    <h2 data-es="Proyectos destacados">Selected projects</h2>
+    <p class="lead" data-es="Ponemos el alcance y el precio por escrito, protegemos su propiedad y probamos el trabajo antes de irnos.">We put the scope and price in writing, protect your property and test our work before leaving.</p>
+    <div class="cases">
+      <div class="tabs" role="tablist" id="tabs">
+        <button role="tab" aria-selected="true"><small data-es="Calefacción y agua caliente en casa">Home heating and hot water</small><span data-es="Combi-caldera Navien">Navien combi-boiler</span></button>
+        <button role="tab" aria-selected="false"><small data-es="HVAC residencial">Residential HVAC</small><span data-es="Calefacción de respaldo que no se apagaba">Backup heat that wouldn't shut off</span></button>
+        <button role="tab" aria-selected="false"><small data-es="Refrigeración de restaurante">Restaurant refrigeration</small><span data-es="Dos mesas de preparación de pizza">Two pizza prep tables</span></button>
+        <button role="tab" aria-selected="false"><small data-es="HVAC escolar">School HVAC</small><span data-es="Tres unidades de techo">Three rooftop units</span></button>
+        <button role="tab" aria-selected="false"><small data-es="Plomería de hotel">Hotel plumbing</small><span data-es="Sensores de temperatura de calentadores">Water heater temperature sensors</span></button>
+      </div>
+      <div class="panel photo" id="panel" role="tabpanel">
+        <img src="assets/combi-boiler.webp" width="1152" height="1536" alt="Wall-mounted Navien combi-boiler with copper piping">
+        <div><h3 id="pTitle"></h3><dl><dt data-es="El trabajo">The job</dt><dd id="pNeed"></dd><dt data-es="Lo que hicimos">What we did</dt><dd id="pDid"></dd></dl></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quote">
+  <div class="wrap">
+    <blockquote>“Professional, quiet and clean. Communication and quality of work were both excellent.”</blockquote>
+    <footer><span data-es="Heidi E., instalación sin ductos, mayo 2026">Heidi E., ductless installation, May 2026</span><br><a href="https://www.bbb.org/us/md/germantown/profile/heating-and-air-conditioning/sjk-crespo-hvac-llc-0241-236075258/customer-reviews" target="_blank" rel="noopener" data-es="Leer las reseñas en BBB">Read customer reviews on BBB</a></footer>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap cols">
+    <div>
+      <h2 data-es="Padre e hijo al frente">Run by a father and son</h2>
+      <p data-es="El dueño Juan Crespo y su hijo Jason dirigen SJK Crespo HVAC LLC. Juan aporta más de 20 años de experiencia en calefacción, aire acondicionado, plomería y refrigeración. Compromiso, calidad, honestidad y orgullo.">Owner Juan Crespo and his son, Jason, run SJK Crespo HVAC LLC. Juan brings more than 20 years of experience to our heating, cooling, plumbing and refrigeration work. Commitment, quality, honesty and pride.</p>
+      <h3 style="margin-top:34px" data-es="Dónde trabajamos">Where we work</h3>
+      <p data-es="Atendemos el condado de Montgomery y el área de Frederick en Maryland, y el norte de Virginia. También aceptamos proyectos comerciales selectos en Washington, DC, y otros estados.">We serve Montgomery County and the Frederick area in Maryland, as well as Northern Virginia. We also take on select commercial projects in Washington, DC, and other states.</p>
+      <h3 style="margin-top:34px" data-es="Marcas de equipos">Equipment brands</h3>
+      <p data-es="Somos distribuidores Lennox y Bryant. También instalamos bombas de calor Mitsubishi Electric y calderas y calentadores Navien.">We are Lennox and Bryant dealers. We also install Mitsubishi Electric heat pumps and Navien boilers and water heaters.</p>
+      <ul class="chips"><li>Lennox</li><li>Bryant</li><li>Mitsubishi Electric</li><li>Navien</li></ul>
+    </div>
+    <div>
+      <h2 data-es="Licencias">Licenses</h2>
+      <p data-es="Juan es Técnico Maestro en HVAC, Plomero Maestro e Instalador de Gas Maestro. Puede copiar un número para verificarlo.">Juan is a Master HVAC Technician, Master Plumber and Master Gas Fitter. Copy a number to verify it.</p>
+      <table class="lic">
+        <tr><td data-es="Licencia profesional de Maryland">Maryland professional license</td><td><b>66911</b><button class="copy" type="button" data-copy="66911" data-es="Copiar">Copy</button></td></tr>
+        <tr><td><a href="https://www.wsscwater.com/sites/default/files/2026-03/CY_2025_List_of_Entities_Doing_Business_with_WSSC_Water.pdf#page=47" target="_blank" rel="noopener">WSSC Water</a></td><td><b>PFG-80880</b><button class="copy" type="button" data-copy="PFG-80880" data-es="Copiar">Copy</button></td></tr>
+        <tr><td><a href="https://www.labor.maryland.gov/cgi-bin/ElectronicLicensing/OP_search/OP_search.cgi?calling_app=HIC%3A%3AHIC_qselect" target="_blank" rel="noopener">MHIC</a>, Jason Crespo</td><td><b>168928</b><button class="copy" type="button" data-copy="168928" data-es="Copiar">Copy</button></td></tr>
+        <tr><td><a href="https://www.labor.maryland.gov/cgi-bin/ElectronicLicensing/OP_search/OP_search.cgi?calling_app=HIC%3A%3AHIC_qselect" target="_blank" rel="noopener">MHIC</a>, SJK Crespo HVAC LLC</td><td><b>05-170086</b><button class="copy" type="button" data-copy="05-170086" data-es="Copiar">Copy</button></td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap cols">
+    <div>
+      <h2 data-es="Servicio y estimados">Service and estimates</h2>
+      <a class="big" href="tel:+12403880051">240-388-0051</a>
+      <p><a href="mailto:sjkhvacr@gmail.com">sjkhvacr@gmail.com</a></p>
+      <p><a href="https://www.google.com/maps/search/?api=1&query=19015+Leatherbark+Dr+Germantown+MD+20874" target="_blank" rel="noopener">19015 Leatherbark Dr, Germantown, MD 20874</a></p>
+      <p><a href="https://sjkcrespohvac.com/">sjkcrespohvac.com</a></p>
+      <img class="qr" src="assets/qr.png" alt="QR code">
+      <p data-es="Escanee para guardar">Scan to save</p>
+    </div>
+    <form id="form">
+      <div class="two">
+        <label><span data-es="Su nombre">Your name</span><input name="name" required autocomplete="name"></label>
+        <label><span data-es="Su teléfono">Your phone</span><input name="phone" type="tel" required autocomplete="tel"></label>
+      </div>
+      <div class="two">
+        <label><span data-es="Servicio">Service</span><select name="service" id="service"></select></label>
+        <label><span data-es="Tipo de propiedad">Property type</span><select name="property">
+          <option data-es="Casa">Home</option><option data-es="Condominio">Condominium</option><option data-es="Restaurante">Restaurant</option><option data-es="Hotel">Hotel</option><option data-es="Escuela">School</option><option data-es="Oficina">Office</option><option data-es="Bodega">Warehouse</option>
+        </select></label>
+      </div>
+      <label><span data-es="¿Qué está pasando?">What's going on?</span><textarea name="msg" rows="4" required></textarea></label>
+      <div class="actions">
+        <button class="btn" data-es="Preparar correo">Write the email</button>
+        <button class="btn alt" type="button" id="copyMsg" data-es="Copiar mensaje">Copy message</button>
+      </div>
+      <p class="note" id="note" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+<div class="foot"><div class="wrap">SJK Crespo HVAC LLC, Germantown, Maryland</div></div>
+<div class="dock">
+  <a class="btn" href="tel:+12403880051" data-es="Llamar">Call</a>
+  <a class="btn ghost" href="#contact" data-es="Pedir estimado">Get estimate</a>
+</div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let es=false, temp=60, current=0;
+
+/* project data: [title, need, did] */
+const P=[
+ [["Navien combi-boiler","One unit to heat the home's radiators and supply hot water to faucets and showers.","We installed one wall-mounted boiler. The installation passed WSSC Water inspection."],
+  ["Combi-caldera Navien","Un solo equipo para calentar los radiadores de la casa y dar agua caliente a grifos y duchas.","Instalamos una caldera de pared. La instalación pasó la inspección de WSSC Water."]],
+ [["Backup heat that wouldn't shut off","The backup heat stayed on. We traced the fault to damaged rooftop wiring.","We replaced about 70 feet of wire, the indoor control board and the heater kit, then added UV protection to the line set."],
+  ["Calefacción de respaldo que no se apagaba","La calefacción de respaldo seguía encendida. Encontramos la falla en cableado dañado en el techo.","Reemplazamos unos 70 pies de cable, la tarjeta de control interior y el kit del calentador, y agregamos protección UV a las líneas."]],
+ [["Two pizza prep tables","Flour dust had clogged both condenser coils.","After deep-cleaning the coils, we checked refrigerant pressures and temperatures to confirm both tables were cooling normally."],
+  ["Dos mesas de preparación de pizza","El polvo de harina había tapado los dos serpentines del condensador.","Limpiamos a fondo los serpentines y revisamos presiones de refrigerante y temperaturas para confirmar que ambas mesas enfriaban bien."]],
+ [["Three rooftop units","Three units at a school needed repair.","We repaired a refrigerant leak on one and restored power to a second. On the third, we repaired damaged wiring and replaced a blown fuse."],
+  ["Tres unidades de techo","Tres unidades de una escuela necesitaban reparación.","Reparamos una fuga de refrigerante en una y devolvimos la energía a otra. En la tercera reparamos cableado dañado y cambiamos un fusible quemado."]],
+ [["Water heater temperature sensors","Two water heaters displayed 125°F, but the water measured 101°F.","We identified and replaced the faulty temperature sensors on both units."],
+  ["Sensores de temperatura de calentadores","Dos calentadores marcaban 125 °F, pero el agua medía 101 °F.","Identificamos y reemplazamos los sensores defectuosos en ambos equipos."]]
+];
+function showProject(i){
+  current=i; const [title,need,did]=P[i][+es];
+  $$('#tabs button').forEach((b,n)=>{b.setAttribute('aria-selected',n===i);b.tabIndex=n===i?0:-1});
+  $('#pTitle').textContent=title; $('#pNeed').textContent=need; $('#pDid').textContent=did;
+  $('#panel').classList.toggle('photo',i===0);
+}
+$$('#tabs button').forEach((b,i)=>b.onclick=()=>showProject(i));
+$('#tabs').onkeydown=e=>{
+  const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key]; if(!d)return;
+  e.preventDefault(); showProject((current+d+P.length)%P.length); $$('#tabs button')[current].focus();
+};
+
+/* thermostat: 270° arc, 50–90 °F */
+const NS='http://www.w3.org/2000/svg', N=61;
+const pt=(deg,r)=>{const a=deg*Math.PI/180;return [150+r*Math.cos(a),150+r*Math.sin(a)]};
+const ticks=[...Array(N)].map((_,i)=>{
+  const l=document.createElementNS(NS,'line'), d=135+270*i/(N-1), [x1,y1]=pt(d,118), [x2,y2]=pt(d,142);
+  Object.entries({x1,y1,x2,y2,class:'tick'}).forEach(([k,v])=>l.setAttribute(k,v));
+  return $('#ticks').appendChild(l);
+});
+const mix=f=>`hsl(${f<.5?196:29} ${f<.5?78:92}% ${f<.5?63:54}%)`;
+const ADVICE={
+ cold:{id:'s-hvac',en:["Too cold","Heating",'We install and repair furnaces, heat pumps, boilers and thermostats.',"Request heating service"],es:["Hace frío","Calefacción",'Instalamos y reparamos furnaces, bombas de calor, calderas y termostatos.',"Pedir servicio de calefacción"]},
+ ok:{id:'s-maint',en:["Comfortable","Keep it that way",'Seasonal service, with findings and recommended repairs in writing.',"Schedule maintenance"],es:["Está bien","Que siga así",'Servicio de temporada, con hallazgos y reparaciones recomendadas por escrito.',"Programar mantenimiento"]},
+ hot:{id:'s-hvac',en:["Too hot","Air conditioning",'We install and repair central AC, mini-splits, heat pumps and rooftop units.',"Request cooling service"],es:["Hace calor","Aire acondicionado",'Instalamos y reparamos aire central, mini-splits, bombas de calor y unidades de techo.',"Pedir servicio de aire"]}
+};
+const zone=()=>temp<68?'cold':temp>76?'hot':'ok';
+function setTemp(t){
+  temp=Math.max(50,Math.min(90,Math.round(t)));
+  const f=(temp-50)/40, z=zone(), a=ADVICE[z], [mood,title,text,link]=a[es?'es':'en'];
+  const color={cold:'#55c4ea',ok:'#eaf6fb',hot:'#f5851f'}[z];
+  $('#thermo').style.setProperty('--t',color);
+  ticks.forEach((l,i)=>l.style.stroke=i/(N-1)<=f?mix(i/(N-1)):'');
+  const [x,y]=pt(135+270*f,104); $('#knob').setAttribute('cx',x); $('#knob').setAttribute('cy',y);
+  $('#temp').textContent=temp+'°'; $('#mood').textContent=mood;
+  $('#aTitle').textContent=title; $('#aText').textContent=text;
+  $('#aLink').textContent=link; $('#aLink').dataset.req=a.id;
+  $('#dial').setAttribute('aria-valuenow',temp); $('#dial').setAttribute('aria-valuetext',temp+'°F, '+mood);
+  $$('#presets button').forEach(b=>b.setAttribute('aria-pressed',({60:'cold',72:'ok',84:'hot'})[b.dataset.t]===z));
+}
+function fromPointer(e){
+  const r=$('#dial').getBoundingClientRect();
+  let d=Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*180/Math.PI;
+  d=(d-135+720)%360; if(d>270)d=d>315?0:270;
+  setTemp(50+d/270*40);
+}
+$('#dial').onpointerdown=e=>{$('#dial').setPointerCapture(e.pointerId);fromPointer(e)};
+$('#dial').onpointermove=e=>{if($('#dial').hasPointerCapture(e.pointerId))fromPointer(e)};
+$('#dial').onkeydown=e=>{
+  const v={ArrowUp:temp+1,ArrowRight:temp+1,ArrowDown:temp-1,ArrowLeft:temp-1,Home:50,End:90}[e.key];
+  if(v!==undefined){e.preventDefault();setTemp(v)}
+};
+$$('#presets button').forEach(b=>b.onclick=()=>setTemp(+b.dataset.t));
+
+/* service filter */
+$$('#filters button').forEach(b=>b.onclick=()=>{
+  $$('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $$('details').forEach(d=>d.classList.toggle('none',b.dataset.f!=='all'&&!d.dataset.k.includes(b.dataset.f)));
+});
+
+/* request buttons preselect the service in the form */
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-req]'); if(!el)return;
+  $('#service').value=el.dataset.req;
+  if(el.tagName==='BUTTON'){$('#contact').scrollIntoView();$('#form [name=name]').focus({preventScroll:true})}
+});
+function fillServices(){
+  const keep=$('#service').value;
+  $('#service').replaceChildren(...$$('details').map(d=>new Option(d.querySelector('h3').textContent,d.id)),new Option(es?'Otro':'Other','other'));
+  if(keep)$('#service').value=keep;
+}
+
+function message(){
+  const f=$('#form').elements, sel=n=>f[n].selectedOptions[0].textContent;
+  const [n,p,s,t]=es?['Nombre','Teléfono','Servicio','Propiedad']:['Name','Phone','Service','Property'];
+  return `${n}: ${f.name.value}\n${p}: ${f.phone.value}\n${s}: ${sel('service')}\n${t}: ${sel('property')}\n\n${f.msg.value}`;
+}
+$('#form').onsubmit=e=>{
+  e.preventDefault();
+  const subject=(es?'Solicitud de estimado: ':'Estimate request: ')+$('#service').selectedOptions[0].textContent;
+  location.href=`mailto:sjkhvacr@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message())}`;
+  $('#note').textContent=es?'Se abrirá su correo. Revise el mensaje y envíelo.':'Your email app should open. Check the message and send it.';
+};
+async function copy(text){try{await navigator.clipboard.writeText(text);return true}catch{return false}}
+$('#copyMsg').onclick=async()=>{
+  if(!$('#form').reportValidity())return;
+  $('#note').textContent=await copy(message())
+    ?(es?'Mensaje copiado. Envíelo a sjkhvacr@gmail.com.':'Message copied. Send it to sjkhvacr@gmail.com.')
+    :(es?'No se pudo copiar. Llame al 240-388-0051.':"Couldn't copy. Call 240-388-0051 instead.");
+};
+$$('.copy').forEach(b=>b.onclick=async()=>{
+  const ok=await copy(b.dataset.copy);
+  b.textContent=ok?(es?'Copiado':'Copied'):b.dataset.copy;
+  setTimeout(()=>b.textContent=es?'Copiar':'Copy',1600);
+});
+
+/* language */
+$$('[data-es]').forEach(el=>el.dataset.en=el.textContent);
+function setLang(v){
+  es=v; document.documentElement.lang=es?'es':'en';
+  $$('[data-es]').forEach(el=>el.textContent=es?el.dataset.es:el.dataset.en);
+  $('#lang').textContent=es?'English':'Español';
+  fillServices(); setTemp(temp); showProject(current);
+  try{localStorage.lang=es?'es':'en'}catch{}
+}
+$('#lang').onclick=()=>setLang(!es);
+let saved; try{saved=localStorage.lang}catch{}
+setLang(saved==='es');
+
+/* highlight the section in view */
+const seen=new IntersectionObserver(a=>a.forEach(x=>{
+  const link=$(`nav a[href="#${x.target.id}"]`);
+  x.isIntersecting?link.setAttribute('aria-current','true'):link.removeAttribute('aria-current');
+}),{rootMargin:'-45% 0px -50%'});
+$$('section[id]').forEach(s=>seen.observe(s));
+</script>
+</body>
+</html>
