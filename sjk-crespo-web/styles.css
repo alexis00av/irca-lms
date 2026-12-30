@@ -103,13 +103,13 @@ nav{display:none;position:fixed;top:76px;left:0;right:0;background:#fff;color:va
 .pane{padding:30px}form,.lic,.temp{padding:24px}.chips{top:76px}.dot{width:30px;height:30px;margin:-15px 0 0 -15px;font-size:13px}
 .dock{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;inset:auto 0 0;z-index:15;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}.dock .b{min-height:50px;padding:0 8px;font-size:15px}footer{padding-bottom:110px}}
 /* graphics */
-.home-x{background:linear-gradient(#fff,#f3f8fc)}
+.home-x{background:#fff}.more{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line);color:var(--mute)}.smoke{opacity:0}.winter .smoke{opacity:.9}.smoke circle{animation:smoke 3s ease-out infinite}.smoke circle:nth-child(2){animation-delay:.5s}.smoke circle:nth-child(3){animation-delay:1s}@keyframes smoke{0%{opacity:0;transform:translateY(12px)}40%{opacity:1}100%{opacity:0;transform:translateY(-16px)}}
 .season{display:flex;background:#e8eef5;border-radius:99px;padding:5px}.season button{border:0;background:none;border-radius:99px;min-height:44px;padding:0 24px;font-weight:700}.season [aria-pressed=true]{background:var(--ink);color:#fff}
 .hx{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:28px;align-items:start;--air:#1fb4ec}.hx.winter{--air:#ff6a1f}
 .house{stroke:none;width:100%;height:auto;border-radius:28px;box-shadow:0 40px 80px #0b2a4a29;display:block;font-family:M,sans-serif}
 .house .sys{transition:opacity .35s}.hx[data-active] .house .sys{opacity:.28}
 .hx[data-active=cool] .sys[data-sys=cool],.hx[data-active=heat] .sys[data-sys=heat],.hx[data-active=duct] .sys[data-sys=duct],.hx[data-active=water] .sys[data-sys=water],.hx[data-active=plumb] .sys[data-sys=plumb],.hx[data-active=gas] .sys[data-sys=gas]{opacity:1}
-.sky{transition:fill .6s}.winter .sky{fill:#dbe4f0}.sun{fill:#ffc531;transition:fill .6s}.winter .sun{fill:#eef3fa}
+.sky{transition:fill .6s}.winter .sky{fill:url(#gSkyW)}.sun{fill:#ffc531;transition:fill .6s}.winter .sun{fill:#eef3fa}
 .pipe{fill:none;stroke-width:8;stroke-linejoin:round}.pipe.hot{stroke:#d9530a}.pipe.cold{stroke:#2a86d1}
 .run{fill:none;stroke:#fff;stroke-width:2.5;stroke-dasharray:4 16;animation:run 1.2s linear infinite}
 .air{stroke:var(--air);stroke-width:8;stroke-dasharray:14 14;animation:run 1.4s linear infinite reverse;transition:stroke .5s}
@@ -140,6 +140,7 @@ nav{display:none;position:fixed;top:76px;left:0;right:0;background:#fff;color:va
 @media(max-width:760px){.side ol{grid-template-columns:1fr}.house{border-radius:16px}.pin{transform-box:fill-box}.pin circle:not(.halo){r:24px}.pin text{font-size:24px;translate:0 3px}}
 /* phone */
 @media(max-width:760px){
+.more{margin-top:24px;padding-top:20px;font-size:14.5px}.more .b{width:100%}
 body{font-size:16px}.pad,.review{padding:56px 0}.cta{padding:64px 0}h2{font-size:30px}.sh{margin-bottom:28px;gap:18px}.sh p{margin-top:10px;font-size:16px}
 .logo{font-size:17px;gap:10px}.logo img{width:40px;height:40px}header .wrap,header.up .wrap{height:66px}
 nav{top:66px;height:calc(100svh - 66px);padding:8px 24px}nav a{font-size:24px;padding:18px 0;border-bottom:1px solid var(--line)}nav a[aria-current]{color:var(--o)}
