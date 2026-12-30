@@ -4,10 +4,10 @@ var store={get:function(){try{return localStorage.getItem('lang')}catch(e){retur
 var es=false;$$('[data-es]').forEach(function(e){e.dataset.enT=e.textContent});
 function lang(v){es=v;$$('[data-es]').forEach(function(e){e.textContent=es?e.dataset.es:e.dataset.enT});document.documentElement.lang=es?'es':'en';$('#lang').textContent=es?'EN':'ES';store.set(es?'es':'en')}
 $('#lang').onclick=function(){lang(!es)};if(store.get()==='es')lang(true);
-var nav=$('#nav'),mb=$('#menu');function menu(o){nav.classList.toggle('open',o);mb.setAttribute('aria-expanded',o)}
-mb.onclick=function(){menu(!nav.classList.contains('open'))};$$('a',nav).forEach(function(a){a.addEventListener('click',function(){menu(false);a.blur()})});
-function up(){$('header').classList.toggle('up',scrollY>20)}addEventListener('scroll',up,{passive:true});up();
-$$('[data-mode]').forEach(function(b){b.onclick=function(){var m=b.dataset.mode;$('#hero').dataset.m=m;$$('[data-mode]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});$$('.m').forEach(function(x){x.hidden=x.dataset.for!==m});$$('.shot img').forEach(function(x){x.classList.toggle('on',x.dataset.for===m)});$('#heroGo').setAttribute('href','contact.html?service='+{cool:'cooling',heat:'cooling',water:'water'}[m])}});
+var nav=$('#nav'),mb=$('#menu'),hd=$('header');function menu(o){nav.classList.toggle('open',o);hd.classList.toggle('open',o);mb.setAttribute('aria-expanded',o)}
+mb.onclick=function(){menu(!nav.classList.contains('open'))};$$('a',nav).forEach(function(a){a.addEventListener('click',function(){menu(false)})});
+window.upd=function(){var solid=scrollY>20||!$('.page:not([hidden]) .top, main>.top');hd.classList.toggle('up',solid)};addEventListener('scroll',upd,{passive:true});upd();
+$$('.op').forEach(function(b){b.onclick=function(){$$('.op').forEach(function(x){x.setAttribute('aria-pressed',x===b)});$$('.hero .bg').forEach(function(x){x.classList.toggle('on',x.dataset.s===b.dataset.i)});$('#go').setAttribute('href','contact.html'+(b.dataset.k?'?service='+b.dataset.k:''))}});
 $$('.anatomy').forEach(function(s){$$('[data-spot]',s).forEach(function(b){b.onclick=function(){$$('[data-spot]',s).forEach(function(x){x.setAttribute('aria-pressed',x.dataset.spot===b.dataset.spot)});if(b.classList.contains('dot')&&innerWidth<=1020)$('.parts [data-spot="'+b.dataset.spot+'"]',s).scrollIntoView({block:'nearest'})}})});
 $$('[data-f]').forEach(function(b){b.onclick=function(){var f=b.dataset.f,s=b.closest('section');$$('[data-f]',s).forEach(function(x){x.setAttribute('aria-pressed',x===b)});$$('.tile',s).forEach(function(x){x.hidden=f!=='all'&&x.dataset.g!==f});$('.gallery',s).classList.toggle('all',f==='all')}});
 var box=$('#box'),list=[],cur=0;
